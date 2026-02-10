@@ -1,0 +1,36 @@
+package com.yml.lotterysystem.controller.param;
+
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
+import lombok.Data;
+
+import java.io.Serializable;
+import java.util.List;
+
+/**
+ * User: YY_ang
+ */
+@Data
+public class CreateActivityParam implements Serializable {
+    // 活动名称
+    @NotBlank(message = "活动名称不能为空")
+    private String activityName;
+
+    // 活动描述
+    @NotBlank(message = "活动描述不能为空")
+    private String description;
+
+
+    // 判断容器是否为空，用 @NotEmpty
+    //活动关联奖品列表
+    @NotEmpty(message = "活动关联奖品列表不能为空")
+    @Valid
+    private List<CreatePrizeByActivityParam> activityPrizeList;
+
+
+    //活动关联人员列表
+    @NotEmpty(message = "活动关联人员列表不能为空")
+    @Valid
+    private List<CreateUserByActivityParam> activityUserList;
+}
